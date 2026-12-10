@@ -9,6 +9,17 @@ import type { OfferVM } from '@/lib/content'
 /* Product pages (design "Health", "Travel", "Car" - ავტომობილის კორპორატიული დაზღვევა,
    "Property" - ქონების კორპორატიული დაზღვევა). */
 
+/** A contact card under a step or an FAQ answer (icon, small label, value, link). */
+export type Contact = { icon: string; label: string; value: string; href: string }
+
+/* Travel: the international medical assistance partner (as printed on the travel policy). */
+const ASSISTANCE: Contact[] = [
+  { icon: 'call-calling', label: 'ტელეფონი', value: '+372 602 6560', href: 'tel:+3726026560' },
+  { icon: 'messages-2', label: 'WhatsApp', value: '+380 67 195 9505', href: 'https://wa.me/380671959505' },
+  { icon: 'messages-2', label: 'Telegram', value: '@EnsuriaBot', href: 'https://t.me/EnsuriaBot' },
+  { icon: 'sms', label: 'ელფოსტა', value: 'care@ensuria.com', href: 'mailto:care@ensuria.com' },
+]
+
 export type ProductConfig = {
   product: 'health' | 'travel' | 'car' | 'property'
   /** hero title lines (joined with a space for the breadcrumb and aria-label) */
@@ -30,7 +41,7 @@ export type ProductConfig = {
   covers: { icon: string; title: string; text?: string }[]
   /** paragraphs under the section 01 grid (property) */
   coversProse?: string[]
-  schemes?: { icon: string; title: string; steps: string[] }[]
+  schemes?: { icon: string; title: string; steps: (string | { text: string; contacts?: Contact[] })[] }[]
   schemesTitle?: string
   schemesText?: string
   /** section 02 "coverage area" (car): numbered cards in the cover style, then text cards */
@@ -45,7 +56,7 @@ export type ProductConfig = {
     items: string[]
     extra: { label: string; title: string; texts: string[] }
   }
-  faq: { q: string; a: string }[]
+  faq: { q: string; a: string; contacts?: Contact[] }[]
 }
 
 export const HEALTH: ProductConfig = {
@@ -90,18 +101,34 @@ export const TRAVEL: ProductConfig = {
     { icon: 'calendar', title: 'რეისის გადადება', text: 'დამატებითი სერვისი, პაკეტის მიხედვით' },
     { icon: 'global', title: 'მთელი მსოფლიო', text: 'პოლისი მოქმედებს არჩეულ ქვეყნებში' },
   ],
-  schemesTitle: 'საზღვარგარეთ',
+  schemesTitle: 'როგორ ისარგებლო',
   schemesText: 'რა უნდა გააკეთო, თუ მოგზაურობისას დახმარება დაგჭირდა',
   schemes: [
-    { icon: '24-support', title: 'თუ ექიმი დაგჭირდა', steps: ['დარეკე ასისტანსის ნომერზე, რომელიც პოლისზეა მითითებული', 'გეტყვიან, რომელ პარტნიორ კლინიკაში მიხვიდე', 'კლინიკასთან ანგარიშსწორებას ჩვენ მოვახდენთ, ფრანშიზის შემთხვევაში, შენ მხოლოდ შენი წილის გადახდა მოგიწევს'] },
-    { icon: 'receipt-item', title: 'თუ თავად გადაიხადე', steps: ['შეინახე კლინიკის დასკვნა, მომსახურების ჩამონათვალი და ქვითარი', 'დაბრუნებიდან 10 დღის განმავლობაში წარმოგვიდგინე დოკუმენტები', 'ანაზღაურებას პოლისის პირობების მიხედვით მიიღებ'] },
+    {
+      icon: '24-support',
+      title: 'თუ სამედიცინო დახმარება დაგჭირდა',
+      steps: [
+        { text: 'შემთხვევის დადგომიდან არაუგვიანეს 24 საათისა დაუკავშირდი საერთაშორისო სამედიცინო ასისტანსს Ensuria Technologies OU', contacts: ASSISTANCE },
+        'ასისტანსი დაგეხმარება სამედიცინო მომსახურების ორგანიზებაში.',
+        'კლინიკასთან ანგარიშსწორებას ასისტანსი ტაოს დაზღვევის პირობებისა და ლიმიტების შესაბამისად მოახდენს. თუ შენი პოლისი ითვალისწინებს ფრანშიზას, შესაბამის თანხას თავად გადაიხდი.',
+      ],
+    },
+    {
+      icon: 'receipt-item',
+      title: 'თუ მომსახურების საფასური თავად გადაიხადე',
+      steps: [
+        'შეინახე სამედიცინო დასკვნა, მიღებული მომსახურების ჩამონათვალი და გადახდის დამადასტურებელი დოკუმენტი.',
+        'საქართველოში დაბრუნებიდან 30 სამუშაო დღის განმავლობაში წარმოგვიდგინე აღნიშნული დოკუმენტები და პასპორტი. უცხოენოვანი დოკუმენტები უნდა იყოს ქართულად ნათარგმნი და ნოტარიულად დამოწმებული.',
+        'ანაზღაურებას მიიღებ შენი სადაზღვევო პოლისით განსაზღვრული პირობებისა და ლიმიტების შესაბამისად.',
+      ],
+    },
   ],
   faq: [
-    { q: 'გამოდგება პოლისი შენგენის ვიზისთვის?', a: 'კი, პოლისი შენგენის ვიზის მოთხოვნებს აკმაყოფილებს' },
+    { q: 'გამოდგება პოლისი შენგენის ვიზისთვის?', a: 'დიახ, პოლისი შენგენის ვიზის მოთხოვნებს აკმაყოფილებს' },
     { q: 'სავალდებულოა სამოგზაურო დაზღვევა?', a: 'ზოგიერთ ქვეყანაში სავალდებულოა, თუმცა ნებისმიერ შემთხვევაში რეკომენდებულია - ის გიცავს მოულოდნელი ხარჯებისგან' },
-    { q: 'რა ვქნა, თუ საზღვარგარეთ ექიმი დამჭირდა?', a: 'დარეკე ასისტანსის ნომერზე, რომელიც პოლისზეა მითითებული - გეტყვიან, სად მიხვიდე' },
+    { q: 'რა ვქნა, თუ საზღვარგარეთ ექიმი დამჭირდა?', a: 'დაუკავშირდი ტაო დაზღვევის პარტნიორ საერთაშორისო სამედიცინო ასისტანსს Ensuria Technologies OU', contacts: ASSISTANCE },
     { q: 'შემიძლია პოლისის ყიდვა უკვე საზღვარგარეთ ყოფნისას?', a: 'პოლისი გამგზავრებამდე უნდა შეიძინო' },
-    { q: 'რა არის ფრანშიზა?', a: 'თანხა, რომელსაც დაზღვეული თავად იხდის, დანარჩენს კი ჩვენ ვანაზღაურებთ. ის წინასწარ არის განსაზღვრული პოლისში.' },
+    { q: 'რა არის ფრანშიზა?', a: 'თანხა, რომელსაც დაზღვეული თავად იხდის, დანარჩენს კი ჩვენ ვანაზღაურებთ. ფრანშიზა წინასწარ არის განსაზღვრული პოლისში.' },
   ],
 }
 
@@ -208,6 +235,27 @@ export const PROPERTY: ProductConfig = {
 
 const WRAP: React.CSSProperties = { boxSizing: 'border-box', maxWidth: 1280, margin: '0 auto', padding: '0 24px', display: 'flex', flexDirection: 'column', gap: 48 }
 const NUM: React.CSSProperties = { flex: 'none', width: 32, height: 32, boxSizing: 'border-box', border: '1px solid var(--link)', color: 'var(--link)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 500, fontSize: 14 }
+
+/** Contact cards in two columns (one on phones): icon square, small caps label, value (design v12 travel). */
+function ContactCards({ items, className, style }: { items: Contact[]; className?: string; style?: React.CSSProperties }) {
+  const { t } = useSite()
+  return (
+    <div className={'tao-asst' + (className ? ' ' + className : '')} style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: 8, ...style }}>
+      {items.map((ct) => (
+        <a key={ct.href} href={ct.href} {...(/^https?:/.test(ct.href) ? { target: '_blank', rel: 'noopener' } : {})} className="tao-asst__item"
+          style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0, padding: '10px 12px', border: '1px solid var(--border)', borderRadius: 5, background: 'var(--bg-subtle)', color: 'var(--text)', textDecoration: 'none' }}>
+          <span style={{ flex: 'none', width: 36, height: 36, boxSizing: 'border-box', border: '1px solid var(--link)', color: 'var(--link)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+            <Icon name={ct.icon} size={18} />
+          </span>
+          <span style={{ minWidth: 0, display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <span className="tao-caps" style={{ fontSize: 11, fontWeight: 500, letterSpacing: '0.08em', color: 'var(--text-muted)' }}>{t(ct.label)}</span>
+            <span style={{ fontSize: 15, fontWeight: 500, lineHeight: 1.3, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{ct.value}</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  )
+}
 
 export function Product({ cfg, offers: allOffers = [] }: { cfg: ProductConfig; offers?: OfferVM[] }) {
   const { t, L, settings } = useSite()
@@ -365,12 +413,18 @@ export function Product({ cfg, offers: allOffers = [] }: { cfg: ProductConfig; o
                     <h3 className="tao-h tao-h--h4" style={{ margin: 0, flex: 1, padding: '20px 20px' }}>{t(sc.title)}</h3>
                   </div>
                   <ol style={{ listStyle: 'none', margin: 0, padding: '8px 28px 28px', display: 'flex', flexDirection: 'column' }}>
-                    {sc.steps.map((st, i) => (
-                      <li key={i} style={{ display: 'flex', gap: 18, alignItems: 'flex-start', padding: '20px 0', borderBottom: '1px solid var(--border)' }}>
-                        <span style={{ ...NUM, fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15 }}>{i + 1}</span>
-                        <span style={{ paddingTop: 4, fontSize: 16, lineHeight: 1.5 }}>{t(st)}</span>
-                      </li>
-                    ))}
+                    {sc.steps.map((st, i) => {
+                      const step = typeof st === 'string' ? { text: st } : st
+                      return (
+                        <li key={i} style={{ display: 'flex', gap: 18, alignItems: 'flex-start', padding: '20px 0', borderBottom: '1px solid var(--border)' }}>
+                          <span style={{ ...NUM, fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 15 }}>{i + 1}</span>
+                          <div style={{ flex: 1, minWidth: 0, paddingTop: 4, display: 'flex', flexDirection: 'column', gap: 14 }}>
+                            <span style={{ fontSize: 16, lineHeight: 1.5 }}>{t(step.text)}</span>
+                            {step.contacts ? <ContactCards items={step.contacts} /> : null}
+                          </div>
+                        </li>
+                      )
+                    })}
                   </ol>
                 </div>
               ))}
@@ -414,6 +468,7 @@ export function Product({ cfg, offers: allOffers = [] }: { cfg: ProductConfig; o
                       </span>
                     </button>
                     {open ? <p className="tao-faq__a" style={{ margin: 0, padding: '0 60px 24px 0', fontSize: 16, lineHeight: 1.6, color: 'var(--text-secondary)' }}>{t(q.a)}</p> : null}
+                    {open && q.contacts ? <ContactCards items={q.contacts} className="tao-faq__a" style={{ maxWidth: 640, padding: '0 0 24px' }} /> : null}
                   </div>
                 )
               })}

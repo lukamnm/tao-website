@@ -242,6 +242,9 @@ a.tao-iq:hover{background:var(--primary);border-color:var(--primary)!important;c
 @media (max-width:640px){.tao-cfrow{grid-template-columns:minmax(0,1fr)!important}.tao-cform{padding:24px 20px!important}}
 /* /Lead form */
 /* FAQ list */
+.tao-asst__item{transition:border-color 150ms ease,background-color 150ms ease}
+.tao-asst__item:hover{border-color:var(--link)!important;background:var(--primary-subtle)!important}
+@media (max-width:560px){.tao-asst{grid-template-columns:1fr!important}}
 .tao-faq__q{transition:color 150ms ease}
 .tao-faq__q:hover{color:var(--link)!important}
 .tao-faq__icon{transition:background-color 150ms ease,color 150ms ease}
