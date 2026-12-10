@@ -53,8 +53,12 @@ export function shareImage(m: unknown, size: 'wide' | 'hero' = 'wide'): ShareIma
   if (!m || typeof m !== 'object') return null
   const d = m as AnyDoc
   const s = d.sizes?.[size]?.url ? d.sizes[size] : d
-  const url = str(s.url)
-  if (!url) return null
+  const file = str(s.url)
+  if (!file) return null
+  // version tag from the upload's last change: Facebook caches an image address (also a failed fetch) for a long time,
+  // so a replaced photo or a fixed server answer needs a new address
+  const t = Date.parse(str(d.updatedAt))
+  const url = Number.isFinite(t) ? `${file}${file.includes('?') ? '&' : '?'}v=${t.toString(36)}` : file
   return { url, ...(typeof s.width === 'number' ? { width: s.width } : {}), ...(typeof s.height === 'number' ? { height: s.height } : {}), ...(str(d.alt) ? { alt: str(d.alt) } : {}) }
 }
 const mediaAlt = (m: unknown) => (m && typeof m === 'object' ? str((m as AnyDoc).alt) : '')
