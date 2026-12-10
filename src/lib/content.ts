@@ -47,6 +47,16 @@ export function mediaUrl(m: unknown, size?: 'thumb' | 'card' | 'wide' | 'hero'):
   if (size && doc.sizes?.[size]?.url) return doc.sizes[size].url
   return str(doc.url)
 }
+/** Share image (Open Graph) of an upload: the given size with its pixel dimensions, so Facebook can show it on the first share. */
+export type ShareImage = { url: string; width?: number; height?: number; alt?: string }
+export function shareImage(m: unknown, size: 'wide' | 'hero' = 'wide'): ShareImage | null {
+  if (!m || typeof m !== 'object') return null
+  const d = m as AnyDoc
+  const s = d.sizes?.[size]?.url ? d.sizes[size] : d
+  const url = str(s.url)
+  if (!url) return null
+  return { url, ...(typeof s.width === 'number' ? { width: s.width } : {}), ...(typeof s.height === 'number' ? { height: s.height } : {}), ...(str(d.alt) ? { alt: str(d.alt) } : {}) }
+}
 const mediaAlt = (m: unknown) => (m && typeof m === 'object' ? str((m as AnyDoc).alt) : '')
 
 function productVM(p: AnyDoc): ProductVM {
@@ -202,6 +212,7 @@ export type OfferVM = {
   text: string
   image: string
   imageAlt: string
+  share: ShareImage | null
   pos: string
   from: string
   until: string
@@ -244,6 +255,7 @@ function offerVM(o: AnyDoc, locale: Locale): OfferVM {
     text: str(o.excerpt),
     image: mediaUrl(o.image, 'wide'),
     imageAlt: mediaAlt(o.image),
+    share: shareImage(o.image),
     pos: str(o.imagePosition, '50% 50%'),
     from: str(o.from),
     until: o.unlimited ? '' : str(o.until),
@@ -291,6 +303,7 @@ export type NewsVM = {
   lead: string
   image: string
   imageAlt: string
+  share: ShareImage | null
   pos: string
   body: unknown
   readTime: number
@@ -321,6 +334,7 @@ function newsVM(n: AnyDoc, locale: Locale): NewsVM {
     lead: str(n.lead),
     image: mediaUrl(n.image, 'wide'),
     imageAlt: mediaAlt(n.image),
+    share: shareImage(n.image),
     pos: str(n.imagePosition, '50% 50%'),
     body: n.body ?? null,
     readTime: Math.max(2, Math.round(words / 120)),
