@@ -34,6 +34,8 @@ export type SiteSettings = {
   products: ProductVM[]
   /** Offers are shown anywhere on the site (admin switch, and at least one active offer) */
   offersOn: boolean
+  /** Floating "hotline" button: organisations and their hotline numbers (empty = no button) */
+  hotlines: { name: string; phone: string; href: string }[]
 }
 
 type AnyDoc = Record<string, any>
@@ -137,8 +139,23 @@ export const getSettings = cache(async (locale: Locale): Promise<SiteSettings> =
     ogImage: mediaUrl(s.ogImage, 'wide'),
     products,
     offersOn: !!s.offersOn && active.totalDocs > 0,
+    hotlines:
+      s.hotlineOn === false || !Array.isArray(s.hotlines)
+        ? []
+        : s.hotlines.map((h: AnyDoc) => ({ name: str(h.name), phone: str(h.phone), href: telHref(str(h.phone)) })).filter((h: { name: string; href: string }) => h.name && h.href),
   }
 })
+
+/** A Georgian number as typed ("032 219 52 72", "+995 32 ...", "555 12 34 56") to a dialable tel: address. */
+export function telHref(phone: string): string {
+  const d = phone.replace(/\D/g, '')
+  if (!d) return ''
+  if (phone.trim().startsWith('+')) return 'tel:+' + d
+  if (d.startsWith('995')) return 'tel:+' + d
+  if (d.startsWith('0')) return 'tel:+995' + d.slice(1)
+  if (d.length === 9) return 'tel:+995' + d
+  return 'tel:' + d
+}
 
 /** Published offers still running today (or with no end date). */
 function activeOffer(): AnyDoc {

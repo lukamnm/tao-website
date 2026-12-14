@@ -5,6 +5,7 @@ import { Footer } from './Footer'
 import { LoaderProvider, pageEnterStyle, useLoader } from './Loader'
 import { PortalOverlay } from './PortalOverlay'
 import { Reveal } from './Reveal'
+import { Hotline } from './Hotline'
 
 function Ground({ children }: { children: React.ReactNode }) {
   const { phase } = useLoader()
@@ -17,13 +18,14 @@ function Ground({ children }: { children: React.ReactNode }) {
   )
 }
 
-/** Header, page, footer, first-visit loader, portal hand-over overlay and scroll reveals. */
+/** Header, page, footer, first-visit loader, portal hand-over overlay, scroll reveals and the floating client hotline. */
 export function SiteFrame({ children }: { children: React.ReactNode }) {
   return (
     <LoaderProvider>
       <PortalOverlay />
       <Reveal />
       <Ground>{children}</Ground>
+      <Hotline />
     </LoaderProvider>
   )
 }

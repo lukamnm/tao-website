@@ -1136,6 +1136,26 @@ export interface Setting {
    */
   serviceMapUrl?: string | null;
   /**
+   * თუ გამორთულია ან სიაში არცერთი ორგანიზაცია არ არის, ღილაკი საიტზე არ ჩანს.
+   */
+  hotlineOn?: boolean | null;
+  /**
+   * დასამატებლად: "ორგანიზაციის დამატება". წასაშლელად ან გადასაადგილებლად: სტრიქონის მარჯვნივ მენიუ (⋮). საიტზე ამავე თანმიმდევრობით ჩანს.
+   */
+  hotlines?:
+    | {
+        /**
+         * ინგლისური სახელი: ზედა მარჯვენა კუთხეში ენა English-ზე გადართე.
+         */
+        name: string;
+        /**
+         * ისე ჩაწერე, როგორც საიტზე უნდა ჩანდეს.
+         */
+        phone: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
    * "ჩემი პროფილი" ღილაკი ამ მისამართზე გადადის. ჩაწერეთ ქართული მისამართი (.../portal/ge): ინგლისურ საიტზე /portal/ge ავტომატურად /portal/en-ით იცვლება.
    */
   portalUrl?: string | null;
@@ -1188,6 +1208,14 @@ export interface SettingsSelect<T extends boolean = true> {
         id?: T;
       };
   serviceMapUrl?: T;
+  hotlineOn?: T;
+  hotlines?:
+    | T
+    | {
+        name?: T;
+        phone?: T;
+        id?: T;
+      };
   portalUrl?: T;
   portalClaimUrl?: T;
   offersOn?: T;

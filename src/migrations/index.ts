@@ -8,6 +8,7 @@ import * as migration_20261107_150228_offer_unlimited from './20261107_150228_of
 import * as migration_20261109_092618_offers_switch from './20261109_092618_offers_switch';
 import * as migration_20261110_165039_other_documents from './20261110_165039_other_documents';
 import * as migration_20261116_105344_drafts_without_photo from './20261116_105344_drafts_without_photo';
+import * as migration_20261214_181910_hotline from './20261214_181910_hotline';
 
 export const migrations = [
   {
@@ -58,6 +59,11 @@ export const migrations = [
   {
     up: migration_20261116_105344_drafts_without_photo.up,
     down: migration_20261116_105344_drafts_without_photo.down,
-    name: '20261116_105344_drafts_without_photo'
+    name: '20261116_105344_drafts_without_photo',
+  },
+  {
+    up: migration_20261214_181910_hotline.up,
+    down: migration_20261214_181910_hotline.down,
+    name: '20261214_181910_hotline'
   },
 ];

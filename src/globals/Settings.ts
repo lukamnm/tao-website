@@ -87,6 +87,33 @@ export const Settings: GlobalConfig = {
           ],
         },
         {
+          label: 'ცხელი ხაზი',
+          description: 'ლურჯი ღილაკი "ცხელი ხაზი" ყველა გვერდის ქვედა მარჯვენა კუთხეში. დაჭერისას იხსნება სია: ორგანიზაცია და მისი ცხელი ხაზის ნომერი, დარეკვის ღილაკით.',
+          fields: [
+            { name: 'hotlineOn', type: 'checkbox', label: 'ცხელი ხაზის ღილაკი საიტზე ჩანს', defaultValue: true, admin: { description: 'თუ გამორთულია ან სიაში არცერთი ორგანიზაცია არ არის, ღილაკი საიტზე არ ჩანს.' } },
+            {
+              name: 'hotlines',
+              type: 'array',
+              label: 'ორგანიზაციები',
+              labels: { singular: 'ორგანიზაცია', plural: 'ორგანიზაციები' },
+              admin: {
+                description: 'დასამატებლად: "ორგანიზაციის დამატება". წასაშლელად ან გადასაადგილებლად: სტრიქონის მარჯვნივ მენიუ (⋮). საიტზე ამავე თანმიმდევრობით ჩანს.',
+                initCollapsed: false,
+                components: { RowLabel: '/components/admin/HotlineRowLabel#HotlineRowLabel' },
+              },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'name', type: 'text', label: 'ორგანიზაცია', localized: true, required: true, admin: { width: '60%', description: 'ინგლისური სახელი: ზედა მარჯვენა კუთხეში ენა English-ზე გადართე.' } },
+                    { name: 'phone', type: 'text', label: 'ტელეფონი', required: true, admin: { width: '40%', placeholder: '032 219 52 72', description: 'ისე ჩაწერე, როგორც საიტზე უნდა ჩანდეს.' } },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
           label: 'პორტალი',
           description: 'კონკრეტული პროდუქტის ყიდვის ბმული იწერება თავად პროდუქტში (კატეგორიები → პროდუქტები).',
           fields: [
