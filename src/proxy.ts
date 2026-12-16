@@ -10,6 +10,7 @@ import { NextResponse, type NextRequest } from 'next/server'
       (/<name>.pdf, .xls...) go to the legacy-file handler, which finds the imported copy in Documents.
    4b. /legal-info/<document code>[/ge|/en] (the address printed on policies, e.g. /legal-info/TAO-R-TR-001-2026/ge)
       goes to the legal-doc handler, which opens the document with that code.
+   4c. /onepagers/<name> (client one-pagers sent by SMS) opens the static page public/onepagers/<name>/index.html.
    5. /neon-status (Neon test page) is closed in production unless ENABLE_NEON_STATUS=1. */
 const PUBLIC_FILE = /\.[a-zA-Z0-9]+$/
 const MOVED = /^(\/en)?\/(privacy|terms|complaints)\/?$/
@@ -22,6 +23,7 @@ const OLD_PAGES: Record<string, string> = {
   'property_geo.html': '/property', 'property_eng.html': '/en/property',
 }
 const OLD_FILE = /^\/([^/]+\.(pdf|xls|xlsx|doc|docx|rar|zip))$/i
+const ONE_PAGER = /^\/onepagers\/([a-z0-9-]+)\/?$/i
 const LEGAL_INFO = /^\/legal-info\/([^/]+)(?:\/(ge|ka|en))?\/?$/i
 
 export default async function proxy(req: NextRequest) {
@@ -53,6 +55,12 @@ export default async function proxy(req: NextRequest) {
     const url = req.nextUrl.clone()
     url.pathname = '/legal-doc/' + legalInfo[1]
     url.search = legalInfo[2]?.toLowerCase() === 'en' ? '?lang=en' : ''
+    return NextResponse.rewrite(url)
+  }
+  const onePager = ONE_PAGER.exec(pathname)
+  if (onePager) {
+    const url = req.nextUrl.clone()
+    url.pathname = '/onepagers/' + onePager[1].toLowerCase() + '/index.html'
     return NextResponse.rewrite(url)
   }
   if (pathname.startsWith('/neon-status') && process.env.NODE_ENV === 'production' && process.env.ENABLE_NEON_STATUS !== '1') {
